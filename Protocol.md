@@ -34,6 +34,7 @@ F0 42 30 00 01 08 Fc Data F7
 * `40` - set current preset parameters
   * returns message function code `23` on success, `26` when sending incorrect data format
   * see preset data specification below
+
    `40 PRESET-DATA`
 
 
@@ -46,7 +47,7 @@ F0 42 30 00 01 08 Fc Data F7
   * receive a `40` command. see below
 
 * `1c` - request preset parameter dump
-  * returns a 4c command. see below
+   returns a 4c command. see below
    `1c 10 XX`
    `XX` = preset number 00 - 63
 
@@ -61,12 +62,12 @@ F0 42 30 00 01 08 Fc Data F7
 
 
 * `40` - dump of current parameters (must not have been saved)
-  * see preset data specification below
+   see preset data specification below
    `40 PRESET-DATA`
 
 * `4c` - dump of a requested preset
-  * see preset data specification below
-  * PRESET-DATA starts with preset number
+   see preset data specification below
+   PRESET-DATA starts with preset number
    `40 PRESET-DATA`
 
 * `21` - write current parameters to preset
