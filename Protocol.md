@@ -32,15 +32,14 @@ F0 42 30 00 01 08 Fc Data F7
 ```
 
 * `40` - set current preset parameters
-** returns message function code `23` on success, `26` when sending incorrect data format
-** see preset data specification below
-
+  * returns message function code `23` on success, `26` when sending incorrect data format
+  * see preset data specification below
    `40 PRESET-DATA`
 
 
 * `12` - get current preset number
   * no data is sent
-  * receive a 42 command. see below
+  * receive a `42` command. see below
 
 * `10` - request the parameters currently set on the unit
   * no data is sent
@@ -57,8 +56,8 @@ F0 42 30 00 01 08 Fc Data F7
 * `23` - last function was successful
 
 * `42` - receive current preset number
-  * XX = current preset number 00 - 63
    `42 00 XX` 
+   `XX` = current preset number 00 - 63
 
 
 * `40` - dump of current parameters (must not have been saved)
