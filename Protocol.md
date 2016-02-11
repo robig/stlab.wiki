@@ -8,80 +8,80 @@
 
 * All sent and received messages are `SysEx-Midi-Messages`
 * All messages are built this way:
-** Start bytes (containing model id)
-** Function code
-** variable optional amount of data
-** End byte
+..* Start bytes (containing model id)
+..* Function code
+..* variable optional amount of data
+..* End byte
 
-´´´
+```
 F0 42 30 00 01 08 Fc Data F7 
 |- start bytes -|         |-End byte
                   |- Function Code
-´´´
+```
 
 ## Sendable function codes
 
-* 4e - switch preset to number
-** returns message with function code 23 on success
-´´´
+* `4e` - switch preset to number
+..* returns message with function code 23 on success
+
+```
 |- Function code
 |  |---- Data
 4e 00 NU
       |- Preset number 00-63
-´´´
+```
 
-* 40 - set current preset parameters
+* `40` - set current preset parameters
 ** returns message function code 23 on success, 26 when sending incorrect data format
 ** see preset data specification below
 
 `40 PRESET-DATA`
 
 
-* 12 - get current preset number
-** no data is sent
-** receive a 42 command. see below
+* `12` - get current preset number
+..* no data is sent
+..* receive a 42 command. see below
 
-* 10 - request the parameters currently set on the unit
-** no data is sent
-** receive a 40 command. see below
+* `10` - request the parameters currently set on the unit
+..* no data is sent
+..* receive a `40` command. see below
 
-* 1c - request preset parameter dump
-** returns a 4c command. see below
-
-`1c 10 XX`
-** `XX` = preset number 00 - 63
+* `1c` - request preset parameter dump
+..* returns a 4c command. see below
+...`1c 10 XX`
+...`XX` = preset number 00 - 63
 
 
 ## Receivable function codes
 
-* 23 - last function was successful
+* `23` - last function was successful
 
-* 42 - receive current preset number
+* `42` - receive current preset number
+** XX = current preset number 00 - 63
 
-`42 00 XX`
-** ´XX´ = current preset number 00 - 63
+`42 00 XX` 
 
 
-* 40 - dump of current parameters (must not have been saved)
+* `40` - dump of current parameters (must not have been saved)
 ** see preset data specification below
 
 `40 PRESET-DATA`
 
 
-* 4c - dump of a requested preset
+* `4c` - dump of a requested preset
 ** see preset data specification below
 ** PRESET-DATA starts with preset number
 
 `40 PRESET-DATA`
 
 
-* 21 - write current parameters to preset
+* `21` - write current parameters to preset
 ** is sent when the user presses the write button and selected a preset number on the unit
 
 ## Receivable error function codes
-* 24 - data load error
-* 26 - 26 data format error
-* 22 - data write error
+* `24` - data load error
+* `26` - data format error
+* `22` - data write error
 
 ## Preset data specification
 
