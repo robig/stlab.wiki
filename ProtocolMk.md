@@ -124,6 +124,6 @@
          `*/`
 
 
-== Help decoding the preset data
+## Help decoding the preset data
 
 Bit thank you to Shaya, who helped me decoding the tapping (delay) speeds.
