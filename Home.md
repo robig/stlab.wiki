@@ -9,6 +9,6 @@ Current project status: **Stalled**
 ## Wiki Contents
 
 * [Download](https://sourceforge.net/projects/stlab/files/)
-* [Installation] / Howto's
-* [FAQ]
-* Tonelab MIDI [Protocol]
+* [[Installation]] / Howto's
+* [[FAQ]]
+* Tonelab MIDI [[Protocol]]
