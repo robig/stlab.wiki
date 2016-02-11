@@ -88,40 +88,42 @@
 * Most values are integer
 
 
-`	/*byte0            4            8            12           16           20           24       27`
-	 `* NU 00 42 06 32  00 00 00 00  00 00 00 00  00 00 01 0A  08 00 62 00  50 07 0C 00  00 00 64 00;`
-	 `*       XX PP PE  AM GG VV TR     MI BB PR  NR CA RE RV  S0 MD DD DF  S1 S2 ET ??  ?? ?? ?? ??`
-	 `* `
-	 `* NU=(optional) Preset number when requesting preset data`
-	 `* AM=AMP (GREEN: 0=Clean,1=CALI CLEAN,  ... 0A=BTO METAL) (ORANGE: 0B-..) (RED: 16-)`
-	 `* VV=Volume 32=50`
-	 `* BB=Bass   32=50`
-	 `* MI=Middle 32=50`
-	 `* TR=Treble 32=50`
-	 `* GG=Gain   32=50`
-	 `* PR=Presence 32=50`
-	 `* NR=NR     32=100!`
-	 `* CA=Cabinet 00-0A`
-	 `* PE=Pedal edit 32=50`
-	 `* PP=Pedal effect (00=COMP,... 05=TREB BOOST, 0A=FUZZ) (effects PE!)`
-	 `* MD=Mod/Delay effect (00=CLASSIC CHORUS, ... 0A=CHORUS+DELAY)`
-	 `* DD=Delay depth (00..32..64=100d)`
-	 `* DF=Delay feedback (00-64=100)`
-	 `* RE=Reverb effect (spring=00 ROOM=01 HALL=02)`
-	 `* RV=Reverb value (00-28)`
-	 `* XX=bin: ? 64 32 16 8 4 ? 1`
-	 `*                          1=Pedal effect on/off`
-	 `*                      4=Cabinet on/off`
-	 `*                    8=Mod/Delay on: Speed is in Hz`
-	 `*                 16=Mod/Delay on: Speed in ms`
-	 `*              32=Reverb on/off`
-	 `*           `
-	 `* S0 S1 S2=Delay speed: value=S0*16+S1+S2*256`
-	 `*   if MD<6: measured in Hz, use 1000/value`
-	 `*   else if MD==6: S0=00 S2=00: S1 = 00:-12, 05:-7, 07:-5, 0d:dt, 12:5, 14:7, 19:12`
-	 `*   else if MD==7: S0=00 S2=00: S1 = 00: Up, 01: Down`
-	 `*   else use value as it is. its measured in ms`
-         `*/`
+```
+	/*byte0            4            8            12           16           20           24       27
+	 * NU 00 42 06 32  00 00 00 00  00 00 00 00  00 00 01 0A  08 00 62 00  50 07 0C 00  00 00 64 00;
+	 *       XX PP PE  AM GG VV TR     MI BB PR  NR CA RE RV  S0 MD DD DF  S1 S2 ET ??  ?? ?? ?? ??
+	 * 
+	 * NU=(optional) Preset number when requesting preset data
+	 * AM=AMP (GREEN: 0=Clean,1=CALI CLEAN,  ... 0A=BTO METAL) (ORANGE: 0B-..) (RED: 16-)
+	 * VV=Volume 32=50
+	 * BB=Bass   32=50
+	 * MI=Middle 32=50
+	 * TR=Treble 32=50
+	 * GG=Gain   32=50
+	 * PR=Presence 32=50
+	 * NR=NR     32=100!
+	 * CA=Cabinet 00-0A
+	 * PE=Pedal edit 32=50
+	 * PP=Pedal effect (00=COMP,... 05=TREB BOOST, 0A=FUZZ) (effects PE!)
+	 * MD=Mod/Delay effect (00=CLASSIC CHORUS, ... 0A=CHORUS+DELAY)
+	 * DD=Delay depth (00..32..64=100d)
+	 * DF=Delay feedback (00-64=100)
+	 * RE=Reverb effect (spring=00 ROOM=01 HALL=02)
+	 * RV=Reverb value (00-28)
+	 * XX=bin: ? 64 32 16 8 4 ? 1
+	 *                          1=Pedal effect on/off
+	 *                      4=Cabinet on/off
+	 *                    8=Mod/Delay on: Speed is in Hz
+	 *                 16=Mod/Delay on: Speed in ms
+	 *              32=Reverb on/off
+	 *           
+	 * S0 S1 S2=Delay speed: value=S0*16+S1+S2*256
+	 *   if MD<6: measured in Hz, use 1000/value
+	 *   else if MD==6: S0=00 S2=00: S1 = 00:-12, 05:-7, 07:-5, 0d:dt, 12:5, 14:7, 19:12
+	 *   else if MD==7: S0=00 S2=00: S1 = 00: Up, 01: Down
+	 *   else use value as it is. its measured in ms
+	 */
+```
 
 
 ## Help decoding the preset data
