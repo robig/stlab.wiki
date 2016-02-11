@@ -13,22 +13,22 @@
 ** variable optional amount of data
 ** End byte
 
-
-`F0 42 30 00 01 08 Fc Data F7 `
-`|- start bytes -| |       |-End byte`
-                  `|- Function Code`
-
+´´´
+F0 42 30 00 01 08 Fc Data F7 
+|- start bytes -|         |-End byte
+                  |- Function Code
+´´´
 
 ## Sendable function codes
 
 * 4e - switch preset to number
 ** returns message with function code 23 on success
-
-`|- Function code`
-`|  |---- Data`
-`4e 00 NU`
-      `|- Preset number 00-63`
-
+´´´
+|- Function code
+|  |---- Data
+4e 00 NU
+      |- Preset number 00-63
+´´´
 
 * 40 - set current preset parameters
 ** returns message function code 23 on success, 26 when sending incorrect data format
@@ -49,7 +49,7 @@
 ** returns a 4c command. see below
 
 `1c 10 XX`
-      `|- preset number 00 - 63`
+** `XX` = preset number 00 - 63
 
 
 ## Receivable function codes
@@ -59,7 +59,7 @@
 * 42 - receive current preset number
 
 `42 00 XX`
-      `|- current preset number 00 - 63`
+** ´XX´ = current preset number 00 - 63
 
 
 * 40 - dump of current parameters (must not have been saved)
